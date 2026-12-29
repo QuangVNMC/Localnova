@@ -1,0 +1,22 @@
+# On-device DNS sinkhole map for dns_proxy.py
+# domain            -> 127.0.0.1 (local)
+# domain=1.2.3.4    -> that IPv4
+# dir server -> local emulator
+klbqom-prod-dir.strinovam.com
+# live game infra -> real IPs
+download.26894530-1-1.dmpplat.com=43.134.236.81
+dolphin-asia.ldoverseas.com=43.174.128.40
+sg.voice.gcloudcs.com=43.128.84.143
+jdlog-test.ldoverseas.com=129.226.78.41
+rainbow-prod-jdlog.ldoverseas.com=129.226.78.41
+dl.listdl.com=23.33.126.140
+tdm.deltaverse-intl.com=43.134.152.181
+# version / config (must resolve or the boot update check fails [154140713])
+sv-pub-gw.ldoverseas.com=43.159.104.191
+hwconfig.gcloudcs.com=170.106.118.60
+idreamsky.com=109.244.130.99
+# analytics / trackers -> fail fast instead of a 5 s upstream timeout
+graph.facebook.com
+flptus-cdn-settings.appsflyersdk.com
+android.perfsight.wetest.net
+cdn.hw.gcloudcs.com

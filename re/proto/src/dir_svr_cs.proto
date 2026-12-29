@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package ncmd_cs.dir;
+
+import "enum.proto";
+
+message gray_config {
+  int32 id = 1;
+  string cfg = 2;
+  string gray = 3;
+  string gray_param = 4;
+}
+
+message get_gray_config_req {
+  string open_id = 1;
+  string version = 2;
+}
+
+message get_gray_config_res {
+  uint32 code = 1;
+  repeated gray_config confs = 2;
+}
+
+message server_addr {
+  string host = 1;
+  string ip = 2;
+  uint32 port = 3;
+  uint32 cluster_id = 4;
+  string cluster_name = 5;
+}
+
+message grome_link_server_addr {
+  string romelink = 1;
+  string romelink_v6 = 2;
+  uint32 policy = 3;
+  string clusters = 4;
+  string cluster_v6 = 5;
+  uint32 interval = 6;
+  uint32 count = 7;
+  uint32 timeout = 8;
+  string params = 9;
+  .ncmd_cs.IPv6Flag ipv6_flag = 10;
+}
+
+message get_token_req {
+  string open_id = 1;
+  .ncmd_cs.EDeviceType device_id = 2;
+}
+
+message get_token_res {
+  uint32 code = 1;
+  string lobby_access_token = 2;
+  server_addr lobby_addr = 3;
+  repeated server_addr ping_list = 4;
+  string api_addr = 5;
+  grome_link_server_addr gr_addr = 6;
+}
+
+message get_lobby_info_req {
+  uint32 magic_code = 1;
+}
+
+message get_lobby_info_res {
+  uint32 code = 1;
+  repeated server_addr addr_list = 2;
+}
+
+message get_system_notice_req {
+}
+
+message system_notice {
+  uint32 id = 1;
+  string msg = 2;
+}
+
+message get_system_notice_res {
+  uint32 code = 1;
+  repeated system_notice notice_list = 2;
+}
+
+message query_steam_bind_req {
+  string steam_open_id = 1;
+  string steam_token = 2;
+  string os = 3;
+  int32 channelid = 4;
+  uint32 login_env = 5;
+}
+
+message query_steam_bind_res {
+  uint32 code = 1;
+  string steam_open_id = 2;
+  string open_id = 3;
+  uint32 platform_id = 4;
+}

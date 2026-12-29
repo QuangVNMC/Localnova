@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package ncmd_cs.lobby;
+
+message print_node {
+  uint32 role_id = 1;
+  uint32 print_exp = 2;
+  uint32 print_lv = 3;
+}
+
+message print_list_req {
+  uint32 reserve = 1;
+}
+
+message print_list_res {
+  uint32 code = 1;
+  repeated print_node print_list = 2;
+}
+
+message print_list_ntf {
+  repeated print_node print_list = 1;
+}

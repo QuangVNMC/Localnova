@@ -1,0 +1,290 @@
+syntax = "proto3";
+
+package ncmd_cs.lobby;
+
+import "enum.proto";
+import "common.proto";
+
+message competition_base_info {
+  uint64 competition_id = 1;
+  string icon_path = 2;
+  string advertising_path = 3;
+  string competition_name = 4;
+  .ncmd_cs.ECompetitionAtmosphere atmosphere_type = 5;
+  .ncmd_cs.ECompetitionNature nature = 6;
+  .ncmd_cs.ECompetitionStatus status = 7;
+  bool is_official = 8;
+  bool is_recommend = 9;
+  uint64 start_time = 10;
+  uint64 end_time = 11;
+  uint64 sign_up_start_time = 12;
+  uint64 sign_up_end_time = 13;
+}
+
+message competition_list_req {
+  uint32 start_index = 1;
+  uint32 end_index = 2;
+}
+
+message competition_list_res {
+  uint32 code = 1;
+  uint32 start_index = 2;
+  uint32 end_index = 3;
+  repeated competition_base_info competition_list = 4;
+}
+
+message competition_progress_info {
+  .ncmd_cs.ECompetitionMode competition_mode = 1;
+  uint32 group_type = 2;
+  uint32 remain_team_count = 3;
+}
+
+message schedule_info {
+  uint64 competition_id = 1;
+  string icon_path = 2;
+  string competition_name = 3;
+  uint32 stage = 4;
+  .ncmd_cs.ECompetitionMode competition_mode = 5;
+  uint32 schedule_group_type = 6;
+  uint32 competition_progress = 7;
+  uint64 time = 8;
+  bool is_join = 9;
+  uint32 belong_clan_id = 10;
+  repeated .ncmd_cs.competition_clan_info clan_info_list = 11;
+  .ncmd_cs.EScheduleStatus schedule_status = 12;
+  uint32 schedule_id = 13;
+  uint64 room_id = 14;
+  bool is_mgr = 15;
+  uint32 group_team_num = 16;
+  uint64 team_id = 17;
+  bool is_attention = 18;
+  bool member_enough = 19;
+}
+
+message competition_schedule_req {
+  uint64 start_time = 1;
+  uint64 end_time = 2;
+}
+
+message competition_schedule_res {
+  uint32 code = 1;
+  uint64 start_time = 2;
+  uint64 end_time = 3;
+  repeated schedule_info schedule_info_list = 4;
+  bool tf_finished = 5;
+}
+
+message competition_detail_info {
+  competition_base_info base_info = 1;
+  string organizer = 2;
+  string description = 3;
+  string introduction = 4;
+  bool is_attention = 5;
+  uint32 sign_up_status = 6;
+  uint32 organizer_player_id = 7;
+}
+
+message competition_detail_req {
+  uint64 competition_id = 1;
+}
+
+message competition_detail_res {
+  uint32 code = 1;
+  competition_detail_info competition_detail_info = 2;
+}
+
+message competition_attention_req {
+  uint64 competition_id = 1;
+  bool is_attention = 2;
+}
+
+message competition_attention_res {
+  uint32 code = 1;
+  uint64 competition_id = 2;
+  bool is_attention = 3;
+}
+
+message competition_attention_list_req {
+}
+
+message competition_attention_list_res {
+  uint32 code = 1;
+  repeated competition_base_info attention_list = 2;
+}
+
+message competition_recommend_req {
+}
+
+message competition_recommend_res {
+  uint32 code = 1;
+  repeated competition_base_info recommend_list = 2;
+}
+
+message competition_search_req {
+  string name = 1;
+}
+
+message competition_search_res {
+  uint32 code = 1;
+  repeated competition_base_info search_list = 2;
+}
+
+message competition_filter_req {
+  .ncmd_cs.ECompetitionStatus competition_status = 1;
+  .ncmd_cs.ECompetitionNature competition_nature = 2;
+  .ncmd_cs.ECompetitionAtmosphere competition_atmosphere = 3;
+  uint32 official = 4;
+}
+
+message competition_filter_res {
+  uint32 code = 1;
+  repeated competition_base_info filter_list = 2;
+}
+
+message competition_other_req {
+}
+
+message competition_other_res {
+  uint32 code = 1;
+  repeated competition_base_info other_list = 2;
+}
+
+message competition_schedule_range_req {
+}
+
+message competition_schedule_range_res {
+  uint32 code = 1;
+  uint64 start_time = 2;
+  uint64 end_time = 3;
+}
+
+message competition_sign_up_req {
+  uint64 competition_id = 1;
+  uint32 operate = 2;
+  string invite_code = 3;
+}
+
+message competition_sign_up_res {
+  uint32 code = 1;
+  uint64 competition_id = 2;
+  uint32 sign_up_status = 3;
+}
+
+message competition_schedule_remind_ntf {
+  repeated schedule_info schedule_info_list = 1;
+}
+
+message competition_schedule_group_info {
+  uint64 schedule_id = 1;
+  uint32 schedule_group_type = 2;
+  uint32 competition_progress = 3;
+  uint32 start_time = 4;
+  repeated .ncmd_cs.competition_clan_info clan_info_list = 5;
+  repeated .ncmd_cs.room_data room_data_list = 6;
+  uint32 competition_status = 7;
+  uint32 win_clan_id = 8;
+  uint32 group_index = 9;
+}
+
+message competition_battle_record_req {
+  uint64 competition_id = 1;
+}
+
+message competition_battle_record_res {
+  uint32 code = 1;
+  repeated schedule_info schedule_info_list = 2;
+  bool tf_finished = 3;
+  uint64 competition_id = 4;
+}
+
+message competition_group_info_req {
+  uint64 competition_id = 1;
+  uint32 competition_stage = 2;
+  uint32 schedule_group_type = 3;
+}
+
+message competition_group_info_res {
+  uint32 code = 1;
+  uint64 competition_id = 2;
+  uint32 competition_stage = 3;
+  .ncmd_cs.ECompetitionMode competition_mode = 4;
+  repeated competition_schedule_group_info group_info_list = 5;
+  bool tf_finished = 6;
+  uint32 total_stage = 7;
+  uint32 group_team_num = 8;
+  repeated .ncmd_cs.bo_data bo_data_list = 9;
+  uint32 schedule_group_type = 10;
+  repeated uint32 group_type_list = 11;
+}
+
+message competition_create_list_req {
+  uint32 target_player_id = 1;
+}
+
+message competition_create_list_res {
+  uint32 code = 1;
+  repeated competition_base_info competition_info_list = 2;
+}
+
+message competition_mgr_reddot_ntf {
+  bool is_reddot = 1;
+  bool is_competition_mgr = 3;
+}
+
+message competition_invite_admin_ntf {
+  uint64 competition_id = 1;
+  string competition_name = 2;
+  string inviter_nick = 3;
+}
+
+message competition_reply_invite_admin_req {
+  uint64 competition_id = 1;
+  bool reply = 2;
+}
+
+message competition_reply_invite_admin_res {
+  uint32 code = 1;
+  bool is_competition_mgr = 2;
+}
+
+message clan_draw_info {
+  uint64 competition_id = 2;
+  string competition_name = 3;
+}
+
+message competition_clan_draw_ntf {
+  repeated clan_draw_info clan_draw_infos = 1;
+}
+
+message competition_clan_draw_req {
+  uint64 competition_id = 1;
+}
+
+message competition_clan_draw_res {
+  uint32 code = 1;
+  uint64 competition_id = 2;
+  uint32 draw_result = 3;
+  uint32 clan_id = 4;
+}
+
+message competition_open_game_operate_notify {
+  uint64 operate_type = 1;
+  uint64 competition_id = 2;
+  uint32 clan_id = 3;
+}
+
+message competition_follow_schedule_req {
+  bool is_attention = 1;
+  uint64 competition_id = 2;
+  uint32 schedule_id = 3;
+}
+
+message competition_follow_schedule_res {
+  uint32 code = 1;
+  uint64 competition_id = 2;
+  uint32 schedule_id = 3;
+}
+
+message competition_address_ntf {
+  string address = 2;
+}

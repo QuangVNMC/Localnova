@@ -1,0 +1,30 @@
+# Game files, private backups and local workspaces (not for GitHub)
+/Game/
+/backup/
+/work/
+
+# Build outputs, live state and binary artifacts
+/strinova-emu/build/
+/strinova-emu/out/
+/strinova-emu/work/
+*.apk
+*.apk.idsig
+*.idsig
+*.obb
+*.pak
+
+# Large decompiled/extracted game data (game-derived, regenerable)
+/re/lua/
+/re/ue/
+
+# Local third-party toolchain binaries/launchers (install separately)
+/tools/
+/bin/
+/activate.sh
+
+# Large optional Puffer asset
+/strinova-emu/tools/puffer_res.eifs
+
+# Python caches
+__pycache__/
+*.pyc

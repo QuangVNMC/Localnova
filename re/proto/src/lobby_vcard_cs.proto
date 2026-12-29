@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package ncmd_cs.lobby;
+
+import "common.proto";
+
+message self_vcard_update_req {
+  repeated int32 resource_ids = 1;
+  repeated .ncmd_cs.medal_card_data medals = 2;
+}
+
+message self_vcard_update_res {
+  uint32 code = 1;
+}
+
+message vcard_resource_info {
+  int32 resource_id = 1;
+  uint64 expire_time = 2;
+  uint64 obtain_time = 3;
+}
+
+message vcard_resource_sync_ntf {
+  repeated vcard_resource_info resources = 1;
+}
+
+message title_info {
+  uint32 title_id = 1;
+  uint32 rank_type = 2;
+  uint32 sub_type = 3;
+  uint32 city_code = 4;
+  uint32 rank_pos = 5;
+  uint32 expire_time = 6;
+}
+
+message title_sync_ntf {
+  repeated title_info title_list = 1;
+}
+
+message title_update_req {
+  uint32 title_id = 1;
+}
+
+message title_update_res {
+  int32 code = 1;
+}
+
+message get_title_req {
+}
+
+message get_title_res {
+  int32 code = 1;
+  int32 cur_title_id = 2;
+  repeated title_info title_list = 3;
+}
+
+message wear_medals_ntf {
+  repeated .ncmd_cs.medal_card_data medals = 1;
+}
+
+message chat_bubble_info {
+  uint32 bubble_id = 1;
+  uint32 expire_time = 2;
+}
+
+message chat_bubble_sync_ntf {
+  repeated chat_bubble_info bubble_list = 1;
+}
+
+message get_chat_bubble_req {
+}
+
+message get_chat_bubble_res {
+  int32 code = 1;
+  repeated chat_bubble_info bubble_list = 2;
+}
+
+message change_chat_bubble_req {
+  uint32 bubble_id = 1;
+}
+
+message change_chat_bubble_res {
+  int32 code = 1;
+  uint32 bubble_id = 2;
+}
+
+message curr_equip_chat_bubble_ntf {
+  chat_bubble_info curr_bubble = 1;
+}

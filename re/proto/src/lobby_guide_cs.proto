@@ -1,0 +1,248 @@
+syntax = "proto3";
+
+package ncmd_cs.lobby;
+
+import "enum.proto";
+import "public.proto";
+
+enum EGUIDE_TYPE {
+  EGUIDE_TYPE_NULL = 0;
+  EGUIDE_TYPE_CREATE = 1;
+  EGUIDE_TYPE_BOMB = 2;
+  EGUIDE_TYPE_END = 3;
+}
+
+message player_guide_info {
+  repeated uint32 guide_steps = 1;
+}
+
+message player_guide_info_req {
+}
+
+message player_guide_info_res {
+  uint32 code = 1;
+  player_guide_info info = 2;
+}
+
+message player_guide_info_ntf {
+  player_guide_info info = 2;
+}
+
+message update_player_guide_req {
+  EGUIDE_TYPE guide_type = 1;
+  uint32 guide_value = 2;
+}
+
+message update_player_guide_res {
+  uint32 code = 1;
+}
+
+message player_rename_req {
+  string new_nick = 1;
+}
+
+message player_rename_res {
+  uint32 code = 1;
+}
+
+message player_guide_battle_req {
+  .ncmd_cs.GuideBattle battle_type = 1;
+}
+
+message player_guide_battle_res {
+  string ai_host = 1;
+  uint32 ai_port = 2;
+  uint64 room_id = 3;
+  string token = 4;
+  uint64 timestamp = 5;
+  .ncmd_cs.GuideBattle battle_type = 6;
+}
+
+message player_guide_battle_settle_req {
+  uint64 room_id = 1;
+  .ncmd_cs.ERoomMode room_mode = 2;
+  repeated .ncmd_cs.ERoomCamp winner_team = 3;
+  int32 map_id = 4;
+  repeated .ncmd_cs.ds_settle_player_info players = 5;
+  uint32 game_time = 6;
+  repeated uint32 scores = 7;
+  .ncmd_cs.ERoomCamp attack_camp_id = 8;
+  .ncmd_cs.GuideBattle battle_type = 9;
+  repeated .ncmd_cs.ds_round_settle_info round_infos = 10;
+}
+
+message player_guide_battle_settle_res {
+  uint32 code = 1;
+}
+
+message player_train_flag_req {
+  uint32 train = 1;
+}
+
+message player_train_flag_res {
+  uint32 code = 1;
+}
+
+message player_train_flag_ntf {
+  uint32 train = 1;
+}
+
+message train_battle_data {
+  uint32 id = 1;
+  uint32 score = 2;
+  uint32 cost_time = 3;
+  uint32 finish_time = 4;
+}
+
+message player_train_battle_req {
+  train_battle_data train_battle = 1;
+}
+
+message player_train_battle_res {
+  uint32 code = 1;
+}
+
+message get_train_battle_score_req {
+  uint32 id = 1;
+}
+
+message get_train_battle_score_res {
+  uint32 code = 1;
+  train_battle_data train_battle = 2;
+}
+
+message unlock_func {
+  uint32 func_id = 1;
+  uint32 status = 2;
+}
+
+message player_unlock_func_info_req {
+}
+
+message player_unlock_func_info_res {
+  uint32 code = 1;
+  repeated unlock_func info = 2;
+}
+
+message player_unlock_func_info_ntf {
+  repeated unlock_func info = 2;
+}
+
+message player_unlock_func_req {
+  repeated uint32 func_ids = 1;
+}
+
+message player_unlock_func_res {
+  uint32 code = 1;
+  repeated uint32 func_ids = 2;
+}
+
+message guide_picture_list_req {
+}
+
+message guide_picture_list_res {
+  uint32 code = 1;
+  repeated uint32 arr_ids = 2;
+}
+
+message guide_picture_add_req {
+  uint32 one_id = 1;
+}
+
+message guide_picture_add_res {
+  uint32 code = 1;
+  uint32 one_id = 2;
+}
+
+message guide_target_task_info {
+  uint32 task_id = 1;
+  .ncmd_cs.GuideTargetState state = 2;
+  bool is_guide = 3;
+}
+
+message guide_target_task_ntf {
+  repeated guide_target_task_info task_list = 1;
+  bool is_flap_face = 2;
+}
+
+message guide_target_status_req {
+  uint32 task_id = 1;
+}
+
+message guide_target_flap_face_req {
+}
+
+message guide_target_flap_face_res {
+  uint32 code = 1;
+}
+
+message guide_unlock_room_mode_req {
+  repeated uint32 mode = 1;
+}
+
+message guide_unlock_room_mode_res {
+  uint32 code = 1;
+}
+
+message guide_unlock_mode_data {
+  uint32 mode = 1;
+  bool is_unlock = 2;
+}
+
+message guide_unlock_room_mode_ntf {
+  repeated guide_unlock_mode_data mode_list = 1;
+}
+
+message guide_force_list_req {
+}
+
+message guide_force_list_res {
+  uint32 code = 1;
+  repeated uint32 arr_ids = 2;
+}
+
+message guide_force_list_ntf {
+  repeated uint32 arr_ids = 1;
+}
+
+message guide_force_add_req {
+  uint32 one_id = 1;
+}
+
+message guide_force_add_res {
+  uint32 code = 1;
+  uint32 one_id = 2;
+}
+
+message community_bind_list_req {
+}
+
+message community_bind_list_res {
+  uint32 code = 1;
+  repeated uint32 arr_ids = 2;
+}
+
+message community_bind_list_ntf {
+  repeated uint32 arr_ids = 1;
+}
+
+message community_bind_add_req {
+  uint32 one_id = 1;
+}
+
+message community_bind_add_res {
+  uint32 code = 1;
+  uint32 one_id = 2;
+}
+
+message guide_battle_list_req {
+}
+
+message guide_battle_list_res {
+  uint32 code = 1;
+  repeated uint32 arr_ids = 2;
+}
+
+message guide_battle_list_ntf {
+  repeated uint32 arr_ids = 1;
+}

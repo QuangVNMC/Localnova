@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package ncmd_cs.lobby;
+
+import "enum.proto";
+
+message division_task {
+  int32 task_id = 1;
+  int32 cur_num = 2;
+  .ncmd_cs.EDivisionTaskStatus status = 3;
+}
+
+message division_task_req {
+}
+
+message division_task_res {
+  repeated division_task task_list = 1;
+}
+
+message division_task_ntf {
+  repeated division_task task_list = 1;
+}
+
+message division_task_reward_req {
+}
+
+message division_task_reward_res {
+  uint32 code = 1;
+  repeated division_task task_list = 2;
+}
+
+message division_reward {
+  int32 reward_id = 1;
+  int32 cur_num = 2;
+  .ncmd_cs.EDivisionTaskStatus status = 3;
+}
+
+message division_reward_list_req {
+}
+
+message division_reward_list_res {
+  repeated division_reward reward_list = 1;
+}
+
+message division_reward_list_ntf {
+  repeated division_reward reward_list = 1;
+}
+
+message division_get_reward_req {
+}
+
+message division_get_reward_res {
+  uint32 code = 1;
+  repeated division_reward reward_list = 2;
+}
+
+message division_game_count {
+  int32 type = 1;
+  int32 game_count = 2;
+}
+
+message division_game_count_req {
+}
+
+message division_game_count_res {
+  uint32 code = 1;
+  repeated division_game_count arr_game_count = 2;
+}
+
+message division_active {
+  int32 active_id = 1;
+  int32 cur_num = 2;
+  .ncmd_cs.EDivisionTaskStatus status = 3;
+  bool is_lock = 4;
+  int32 repeat_num = 5;
+}
+
+message division_active_list_req {
+}
+
+message division_active_list_res {
+  uint32 code = 1;
+  repeated division_active active_list = 2;
+}
+
+message division_active_list_ntf {
+  repeated division_active active_list = 1;
+}
+
+message division_active_reward_req {
+}
+
+message division_active_reward_res {
+  uint32 code = 1;
+  repeated division_active active_list = 2;
+}

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package ncmd_cs.lobby;
+
+message ban_item {
+  uint32 item_id = 1;
+}
+
+message ban_item_list_ntf {
+  repeated ban_item item_list = 1;
+}
